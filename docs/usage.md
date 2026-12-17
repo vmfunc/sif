@@ -191,6 +191,23 @@ export SHODAN_API_KEY=your-api-key
 ./sif -u https://example.com -shodan
 ```
 
+### netapi lookup
+
+`-netapi` - check the host and its ip against the netapi compromised lists and
+read its netapi top 1m rank
+
+no key needed for the compromised check and the rank. with the `NETAPI_API_KEY`
+environment variable (free account) it also looks up the domain: registrar,
+registration and expiry dates, nameservers, asn and the number of domains on
+the same ip
+
+```bash
+./sif -u https://example.com -netapi
+
+export NETAPI_API_KEY=your-api-key
+./sif -u https://example.com -netapi
+```
+
 ### sql reconnaissance
 
 `-sql` - detect sql admin panels and error disclosure
@@ -391,7 +408,7 @@ built-in presets:
 
 - `minimal`: liveness and fingerprint only (probe, headers, favicon)
 - `recon`: broad non-intrusive discovery, no attack payloads
-- `full`: every scan except the api-key ones (shodan, securitytrails), including the intrusive probes (xss, sql, lfi, redirect)
+- `full`: every scan except the third-party api ones (shodan, securitytrails, netapi), including the intrusive probes (xss, sql, lfi, redirect)
 
 `full` sends attack payloads, so only run it against targets you are authorized to test.
 

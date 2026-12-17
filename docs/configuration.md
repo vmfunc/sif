@@ -13,6 +13,16 @@ export SHODAN_API_KEY=your-api-key-here
 ./sif -u https://example.com -shodan
 ```
 
+### NETAPI_API_KEY
+
+optional for netapi lookups. without it `-netapi` runs the compromised check
+and the top 1m rank. with it the domain lookup (registrar, dates, asn) runs too.
+
+```bash
+export NETAPI_API_KEY=your-api-key-here
+./sif -u https://example.com -netapi
+```
+
 ## command line options
 
 ### timeout

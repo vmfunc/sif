@@ -103,6 +103,8 @@ func Flatten(target, module string, result any) []Finding {
 		out = flattenCMS(target, r)
 	case *scan.SecurityTrailsResult:
 		out = flattenSecurityTrails(target, r)
+	case *scan.NetAPIResult:
+		out = flattenNetAPI(target, r)
 	case *scan.CORSResult:
 		out = flattenCORS(target, r)
 	case *scan.RedirectResult:
@@ -355,6 +357,60 @@ func flattenSecurityTrails(target string, r *scan.SecurityTrailsResult) []Findin
 			Key:      key("securitytrails", "assoc:"+d),
 			Title:    "associated domain " + d,
 			Raw:      d,
+		})
+	}
+	return out
+}
+
+func flattenNetAPI(target string, r *scan.NetAPIResult) []Finding {
+	if r == nil {
+		return nil
+	}
+	// a listing of the host or its ip is the signal. the rank and the domain
+	// lookup are recon and fold into one inventory finding.
+	out := make([]Finding, 0, 3)
+	for _, l := range []*scan.NetAPIListing{r.HostCheck, r.IPCheck} {
+		if l == nil || (!l.ListedNow && !l.ListedEver) {
+			continue
+		}
+		sev := SeverityLow
+		state := "listed before"
+		if l.ListedNow {
+			sev = SeverityHigh
+			state = "listed now"
+		}
+		out = append(out, Finding{
+			Target:   target,
+			Module:   "netapi",
+			Severity: sev,
+			Key:      key("netapi", l.Type+":"+l.Value),
+			Title:    fmt.Sprintf("%s %s in netapi compromised list", l.Value, state),
+			Raw:      strings.TrimSpace(l.BlockReason + " " + l.ThreatType),
+		})
+	}
+	var raw []string
+	if r.Rank != nil && r.Rank.InTop1M {
+		raw = append(raw, "top 1m rank "+strconv.Itoa(r.Rank.Rank))
+	}
+	if d := r.Domain; d != nil && d.Found {
+		if d.Registrar != nil && d.Registrar.Name != "" {
+			raw = append(raw, "registrar "+d.Registrar.Name)
+		}
+		if d.Network != nil && d.Network.ASN > 0 {
+			raw = append(raw, "AS"+strconv.Itoa(d.Network.ASN))
+		}
+		if d.IPDomains > 0 {
+			raw = append(raw, strconv.Itoa(d.IPDomains)+" domains on ip")
+		}
+	}
+	if len(raw) > 0 {
+		out = append(out, Finding{
+			Target:   target,
+			Module:   "netapi",
+			Severity: sevRecon,
+			Key:      key("netapi", "info:"+r.Host),
+			Title:    "netapi info " + r.Host,
+			Raw:      strings.Join(raw, ", "),
 		})
 	}
 	return out

@@ -114,6 +114,18 @@ func coverageCases() []coverageCase {
 			wantItems: 2,
 		},
 		{
+			value: &scan.NetAPIResult{
+				Host:      "x.com",
+				IP:        "1.2.3.4",
+				HostCheck: &scan.NetAPIListing{Value: "x.com", Type: "domain", ListedNow: true, BlockReason: "phishing"},
+				IPCheck:   &scan.NetAPIListing{Value: "1.2.3.4", Type: "ip", ListedEver: true},
+				Rank:      &scan.NetAPIRank{Domain: "x.com", InTop1M: true, Rank: 42},
+			},
+			typed:     &scan.NetAPIResult{},
+			module:    "netapi",
+			wantItems: 3,
+		},
+		{
 			value:     &scan.CORSResult{Findings: []scan.CORSFinding{{URL: "http://x", OriginTested: "null", AllowOrigin: "null", Severity: "medium", Note: "null origin"}}},
 			typed:     &scan.CORSResult{},
 			module:    "cors",
@@ -295,7 +307,7 @@ func TestEveryResultTypeIsInCoverageTable(t *testing.T) {
 	// lockstep with the ScanResult implementers; a missing entry means the table
 	// (and very likely Flatten) skipped a scanner.
 	want := []string{
-		"shodan", "sql", "lfi", "jwt", "openapi", "favicon", "cms", "securitytrails",
+		"shodan", "sql", "lfi", "jwt", "openapi", "favicon", "cms", "securitytrails", "netapi",
 		"cors", "redirect", "xss", "crawl", "passive", "probe",
 		"headers", "security_headers", "dirlist", "cloudstorage",
 		"dork", "subdomain_takeover", "framework", "js", "custom-mod",
@@ -344,6 +356,20 @@ func TestFlattenStableKeysAndSeverities(t *testing.T) {
 			module:  "subdomain_takeover",
 			wantKey: "subdomain_takeover:old.x.com",
 			wantSev: SeverityHigh,
+		},
+		{
+			name:    "netapi listed ip is high",
+			value:   &scan.NetAPIResult{Host: "x.com", IPCheck: &scan.NetAPIListing{Value: "1.2.3.4", Type: "ip", ListedNow: true}},
+			module:  "netapi",
+			wantKey: "netapi:ip:1.2.3.4",
+			wantSev: SeverityHigh,
+		},
+		{
+			name:    "netapi unlisted host is recon info",
+			value:   &scan.NetAPIResult{Host: "x.com", HostCheck: &scan.NetAPIListing{Value: "x.com", Type: "domain"}, Rank: &scan.NetAPIRank{Domain: "x.com", InTop1M: true, Rank: 7}},
+			module:  "netapi",
+			wantKey: "netapi:info:x.com",
+			wantSev: SeverityInfo,
 		},
 	}
 	for _, tt := range tests {

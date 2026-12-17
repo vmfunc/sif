@@ -152,6 +152,10 @@ scans on an interactive terminal run under a live dashboard that streams finding
 # discovers subdomains + associated domains, then scans all of them
 ./sif -u https://example.com -securitytrails -headers
 
+# netapi compromised check + top 1m rank
+# (NETAPI_API_KEY env var adds registrar, dates, asn)
+./sif -u https://example.com -netapi
+
 # sql recon + lfi scanning
 ./sif -u https://example.com -sql -lfi
 
@@ -220,6 +224,7 @@ sif has a modular architecture. modules are defined in yaml and can be extended 
 | `-git` | exposed git repository detection |
 | `-shodan` | shodan lookup (requires SHODAN_API_KEY) |
 | `-securitytrails` | domain discovery + target expansion (requires SECURITYTRAILS_API_KEY) |
+| `-netapi` | netapi compromised check + top 1m rank (NETAPI_API_KEY adds registrar, dates, asn) |
 | `-sql` | sql recon |
 | `-lfi` | local file inclusion |
 | `-jwt` | jwt discovery + offline weakness analysis (alg:none, weak hmac, exp, sensitive claims) |

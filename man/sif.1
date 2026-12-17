@@ -136,6 +136,9 @@ shodan host lookup (requires \fBSHODAN_API_KEY\fR).
 .B \-securitytrails
 domain discovery and target expansion (requires \fBSECURITYTRAILS_API_KEY\fR).
 .TP
+.B \-netapi
+netapi compromised check and top 1m rank (\fBNETAPI_API_KEY\fR adds the domain lookup).
+.TP
 .B \-sql
 sql reconnaissance (admin panels, error disclosure).
 .TP
@@ -295,6 +298,9 @@ api key used by \fB\-shodan\fR.
 .TP
 .B SECURITYTRAILS_API_KEY
 api key used by \fB\-securitytrails\fR.
+.TP
+.B NETAPI_API_KEY
+optional api key used by \fB\-netapi\fR for the domain lookup.
 .TP
 .B SLACK_WEBHOOK_URL
 slack incoming webhook used by \fB\-notify\fR (yaml key \fBslack_webhook_url\fR).

@@ -36,6 +36,7 @@ func (r *SQLResult) ResultType() string            { return "sql" }
 func (r *LFIResult) ResultType() string            { return "lfi" }
 func (r *CMSResult) ResultType() string            { return "cms" }
 func (r *SecurityTrailsResult) ResultType() string { return "securitytrails" }
+func (r *NetAPIResult) ResultType() string         { return "netapi" }
 
 // ResultType implementations for slice result types.
 
@@ -53,6 +54,7 @@ var (
 	_ ScanResult = (*LFIResult)(nil)
 	_ ScanResult = (*CMSResult)(nil)
 	_ ScanResult = (*SecurityTrailsResult)(nil)
+	_ ScanResult = (*NetAPIResult)(nil)
 	_ ScanResult = HeaderResults(nil)
 	_ ScanResult = SecurityHeaderResults(nil)
 	_ ScanResult = DirectoryResults(nil)
