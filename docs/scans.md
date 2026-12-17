@@ -181,6 +181,22 @@ requires `SHODAN_API_KEY` environment variable.
 - ssl/tls info
 - organization data
 
+## netapi lookup (-netapi)
+
+checks the target against netapi.
+
+the compromised check and the rank need no key. `NETAPI_API_KEY` adds the
+domain lookup.
+
+### returns
+
+- whether the host (or a parent domain) is in the compromised domain list,
+  with the reason and dates
+- whether the host's ip is in the compromised ip list (honeypot attackers)
+- netapi top 1m rank
+- registrar, registration and expiry dates, nameservers, asn and domains on
+  the same ip (with `NETAPI_API_KEY`)
+
 ## sql reconnaissance (-sql)
 
 detects sql-related exposures.

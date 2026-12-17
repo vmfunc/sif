@@ -1,5 +1,5 @@
 # full: thorough and active, including intrusive probes that inject payloads
-# (xss, sql, lfi, redirect). api-key scans (shodan, securitytrails) stay opt-in
+# (xss, sql, lfi, redirect). third-party api scans (shodan, securitytrails, netapi) stay opt-in
 # via their own flags.
 passive: true
 whois: true

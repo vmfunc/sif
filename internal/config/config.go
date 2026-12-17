@@ -55,6 +55,7 @@ type Settings struct {
 	SubdomainTakeover bool
 	Shodan            bool
 	SecurityTrails    bool
+	NetAPI            bool
 	SQL               bool
 	LFI               bool
 	JWT               bool
@@ -160,6 +161,7 @@ func registerFlags(settings *Settings) *goflags.FlagSet {
 		flagSet.BoolVar(&settings.SubdomainTakeover, "st", false, "Enable Subdomain Takeover Check"),
 		flagSet.BoolVar(&settings.Shodan, "shodan", false, "Enable Shodan lookup (requires SHODAN_API_KEY env var)"),
 		flagSet.BoolVar(&settings.SecurityTrails, "securitytrails", false, "Enable SecurityTrails domain discovery (requires SECURITYTRAILS_API_KEY env var)"),
+		flagSet.BoolVar(&settings.NetAPI, "netapi", false, "Enable NetAPI compromised check and Top 1M rank (NETAPI_API_KEY env var adds the domain lookup)"),
 		flagSet.BoolVar(&settings.SQL, "sql", false, "Enable SQL reconnaissance (admin panels, error disclosure)"),
 		flagSet.BoolVar(&settings.LFI, "lfi", false, "Enable LFI (Local File Inclusion) reconnaissance"),
 		flagSet.BoolVar(&settings.JWT, "jwt", false, "Enable JWT discovery + offline weakness analysis"),

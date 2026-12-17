@@ -669,6 +669,16 @@ func (app *App) scanTarget(url, storeDir string, wantReport bool) (targetScan, e
 		}
 	}
 
+	if app.settings.NetAPI {
+		result, err := scan.NetAPI(url, app.settings.Timeout, app.settings.LogDir)
+		if err != nil {
+			log.Errorf("Error while running NetAPI lookup: %s", err)
+		} else if result != nil {
+			moduleResults = append(moduleResults, NewModuleResult(result))
+			scansRun = append(scansRun, "NetAPI")
+		}
+	}
+
 	if app.settings.SQL {
 		result, err := scan.SQL(url, app.settings.Timeout, app.settings.Threads, app.settings.LogDir, app.settings.Calibrate)
 		if err != nil {
@@ -854,6 +864,10 @@ func (app *App) scanTarget(url, storeDir string, wantReport bool) (targetScan, e
 					}
 				case "shodan-lookup":
 					if app.settings.Shodan {
+						continue
+					}
+				case "netapi-lookup":
+					if app.settings.NetAPI {
 						continue
 					}
 				case "whois-lookup":

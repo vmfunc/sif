@@ -67,6 +67,7 @@ func pickerSpec(target string) tui.PickerSpec {
 			{Name: "Intel", Items: []tui.Item{
 				{Flag: "shodan", Label: "Shodan", Desc: "shodan lookup (needs SHODAN_API_KEY)", Kind: tui.KindToggle},
 				{Flag: "securitytrails", Label: "SecurityTrails", Desc: "domain discovery (needs api key)", Kind: tui.KindToggle},
+				{Flag: "netapi", Label: "NetAPI", Desc: "compromised check + top 1m rank", Kind: tui.KindToggle},
 				{Flag: "dork", Label: "Dorking", Desc: "google dorking", Kind: tui.KindToggle},
 			}},
 		},
@@ -94,7 +95,7 @@ func HasScanSelection(s *config.Settings) bool {
 		s.Crawl, s.Passive, s.Probe, s.Whois, s.Git,
 		s.XSS, s.CORS, s.Redirect, s.SQL, s.LFI,
 		s.CMS, s.Framework, s.Headers, s.SecurityHeaders, s.Favicon, s.OpenAPI, s.JWT,
-		s.Shodan, s.SecurityTrails, s.Dorking,
+		s.Shodan, s.SecurityTrails, s.NetAPI, s.Dorking,
 		s.CloudStorage, s.SubdomainTakeover, s.TLSCert, s.JavaScript,
 	} {
 		if on {
@@ -118,7 +119,7 @@ func applyScanSelection(s *config.Settings, sel *tui.Selection) {
 		"xss": &s.XSS, "cors": &s.CORS, "redirect": &s.Redirect, "sql": &s.SQL, "lfi": &s.LFI,
 		"cms": &s.CMS, "framework": &s.Framework, "headers": &s.Headers, "sh": &s.SecurityHeaders,
 		"favicon": &s.Favicon, "openapi": &s.OpenAPI, "jwt": &s.JWT,
-		"shodan": &s.Shodan, "securitytrails": &s.SecurityTrails, "dork": &s.Dorking,
+		"shodan": &s.Shodan, "securitytrails": &s.SecurityTrails, "netapi": &s.NetAPI, "dork": &s.Dorking,
 	}
 	for flag, on := range sel.Toggles {
 		if p, ok := set[flag]; ok && on {

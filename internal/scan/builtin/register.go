@@ -22,4 +22,5 @@ func Register() {
 	modules.Register(&NucleiModule{})
 	modules.Register(&WhoisModule{})
 	modules.Register(&SecurityTrailsModule{})
+	modules.Register(&NetAPIModule{})
 }
